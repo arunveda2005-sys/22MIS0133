@@ -1,5 +1,5 @@
 import React from 'react';
-import { List, Box, Typography } from '@mui/material';
+import { List, Typography, Box } from '@mui/material';
 import NotificationItem from './NotificationItem';
 import type { NotificationType } from '../App';
 
@@ -10,22 +10,22 @@ interface Props {
 }
 
 const NotificationList: React.FC<Props> = ({ notifications, viewedIds, onView }) => {
-  if (!notifications.length) {
+  if (!notifications || notifications.length === 0) {
     return (
-      <Box sx={{ py: 6, textAlign: 'center' }}>
+      <Box sx={{ p: 3, textAlign: 'center' }}>
         <Typography color="text.secondary">No notifications found.</Typography>
       </Box>
     );
   }
 
   return (
-    <List disablePadding>
-      {notifications.map(n => (
-        <NotificationItem
-          key={n.ID}
-          notification={n}
-          isViewed={viewedIds.has(n.ID)}
-          onView={() => onView(n.ID)}
+    <List sx={{ width: '100%', bgcolor: 'background.paper' }}>
+      {notifications.map((notif) => (
+        <NotificationItem 
+          key={notif.ID} 
+          notification={notif} 
+          isViewed={viewedIds.has(notif.ID)}
+          onView={() => onView(notif.ID)}
         />
       ))}
     </List>

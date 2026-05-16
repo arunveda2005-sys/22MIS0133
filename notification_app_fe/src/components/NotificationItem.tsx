@@ -1,11 +1,6 @@
 import React from 'react';
-import {
-  ListItem, ListItemText, ListItemAvatar,
-  Avatar, Typography, Chip, Box, Badge
-} from '@mui/material';
-import Work from '@mui/icons-material/Work';
-import Assessment from '@mui/icons-material/Assessment';
-import Event from '@mui/icons-material/Event';
+import { ListItem, ListItemText, ListItemAvatar, Avatar, Typography, Chip, Box, Badge } from '@mui/material';
+import { Work, Assessment, Event } from '@mui/icons-material';
 import type { NotificationType } from '../App';
 
 interface Props {
@@ -14,61 +9,61 @@ interface Props {
   onView: () => void;
 }
 
-function getIcon(type: string) {
-  if (type === 'Placement') return <Work />;
-  if (type === 'Result') return <Assessment />;
-  return <Event />;
-}
+const getIcon = (type: string) => {
+  switch (type) {
+    case 'Placement': return <Work />;
+    case 'Result': return <Assessment />;
+    case 'Event': return <Event />;
+    default: return <Event />;
+  }
+};
 
-function getColor(type: string): 'success' | 'primary' | 'info' {
-  if (type === 'Placement') return 'success';
-  if (type === 'Result') return 'primary';
-  return 'info';
-}
+const getColor = (type: string): "primary" | "secondary" | "success" | "warning" | "error" | "info" => {
+  switch (type) {
+    case 'Placement': return 'success';
+    case 'Result': return 'primary';
+    case 'Event': return 'info';
+    default: return 'primary';
+  }
+};
 
 const NotificationItem: React.FC<Props> = ({ notification, isViewed, onView }) => {
-  const color = getColor(notification.Type);
-
   return (
-    <ListItem
-      alignItems="flex-start"
+    <ListItem 
+      alignItems="flex-start" 
       onClick={!isViewed ? onView : undefined}
-      sx={{
-        mb: 1,
-        border: '1px solid',
+      sx={{ 
+        mb: 1, 
+        border: '1px solid', 
         borderColor: 'divider',
         borderRadius: 2,
         bgcolor: isViewed ? 'transparent' : 'action.hover',
         cursor: isViewed ? 'default' : 'pointer',
         transition: 'background-color 0.2s',
         '&:hover': {
-          bgcolor: isViewed ? 'transparent' : 'action.selected'
+            bgcolor: isViewed ? 'transparent' : 'action.selected'
         }
       }}
     >
       <ListItemAvatar>
         <Badge color="error" variant="dot" invisible={isViewed}>
-          <Avatar sx={{ bgcolor: `${color}.light`, color: `${color}.dark` }}>
+            <Avatar sx={{ bgcolor: `${getColor(notification.Type)}.light`, color: `${getColor(notification.Type)}.dark` }}>
             {getIcon(notification.Type)}
-          </Avatar>
+            </Avatar>
         </Badge>
       </ListItemAvatar>
-
+      
       <ListItemText
         primary={
           <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 0.5 }}>
-            <Typography
-              variant="subtitle1"
-              component="span"
-              fontWeight={isViewed ? 'normal' : 'bold'}
-            >
+            <Typography variant="subtitle1" component="span" fontWeight={isViewed ? 'normal' : 'bold'}>
               {notification.Message}
             </Typography>
-            <Chip
-              label={notification.Type}
-              size="small"
-              color={color}
-              variant={isViewed ? 'outlined' : 'filled'}
+            <Chip 
+              label={notification.Type} 
+              size="small" 
+              color={getColor(notification.Type)} 
+              variant={isViewed ? "outlined" : "filled"}
             />
           </Box>
         }
