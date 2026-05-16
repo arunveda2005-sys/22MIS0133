@@ -1,10 +1,10 @@
 import React from 'react';
 import { List, Typography, Box } from '@mui/material';
 import NotificationItem from './NotificationItem';
-import { Notification } from '../App';
+import type { NotificationType } from '../App';
 
 interface Props {
-  notifications: Notification[];
+  notifications: NotificationType[];
   viewedIds: Set<string>;
   onView: (id: string) => void;
 }

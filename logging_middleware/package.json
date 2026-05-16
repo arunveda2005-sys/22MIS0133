@@ -1,11 +1,19 @@
 {
   "name": "logging_middleware",
   "version": "1.0.0",
-  "description": "Logging middleware for Affordmed Evaluation",
+  "description": "Logging middleware for Evaluation",
   "main": "dist/index.js",
+  "module": "dist/index.mjs",
   "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    }
+  },
   "scripts": {
-    "build": "tsc"
+    "build": "tsc && node build-esm.cjs"
   },
   "devDependencies": {
     "typescript": "^5.0.0"

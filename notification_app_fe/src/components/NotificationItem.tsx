@@ -1,17 +1,17 @@
 import React from 'react';
 import { ListItem, ListItemText, ListItemAvatar, Avatar, Typography, Chip, Box, Badge } from '@mui/material';
-import { WorkOutline, Assessment, Event } from '@mui/icons-material';
-import { Notification } from '../App';
+import { Work, Assessment, Event } from '@mui/icons-material';
+import type { NotificationType } from '../App';
 
 interface Props {
-  notification: Notification;
+  notification: NotificationType;
   isViewed: boolean;
   onView: () => void;
 }
 
 const getIcon = (type: string) => {
   switch (type) {
-    case 'Placement': return <WorkOutline />;
+    case 'Placement': return <Work />;
     case 'Result': return <Assessment />;
     case 'Event': return <Event />;
     default: return <Event />;

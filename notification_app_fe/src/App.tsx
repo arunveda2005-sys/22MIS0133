@@ -3,7 +3,7 @@ import { Container, Typography, Box, Tabs, Tab, CircularProgress, Alert, Select,
 import { Log } from 'logging_middleware';
 import NotificationList from './components/NotificationList';
 
-export interface Notification {
+export interface NotificationType {
   ID: string;
   Type: string;
   Message: string;
@@ -14,8 +14,8 @@ const BACKEND_URL = 'http://localhost:3001/api/notifications';
 
 function App() {
   const [tab, setTab] = useState(0);
-  const [notifications, setNotifications] = useState<Notification[]>([]);
-  const [priorityNotifications, setPriorityNotifications] = useState<Notification[]>([]);
+  const [notifications, setNotifications] = useState<NotificationType[]>([]);
+  const [priorityNotifications, setPriorityNotifications] = useState<NotificationType[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   
