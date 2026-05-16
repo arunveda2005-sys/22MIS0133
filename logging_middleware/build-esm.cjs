@@ -1,44 +1,29 @@
-// build-esm.cjs - Converts the CJS dist/index.js into an ESM dist/index.mjs
+// Converts the CommonJS build to an ESM module for use in Vite/React projects
 const fs = require('fs');
 const path = require('path');
 
-const cjsContent = fs.readFileSync(path.join(__dirname, 'dist', 'index.js'), 'utf8');
-
-// Extract the authToken value from the CJS file
-const tokenMatch = cjsContent.match(/let authToken = '([^']+)'/);
-const token = tokenMatch ? tokenMatch[1] : '';
-
-const esmContent = `// ESM version of logging_middleware
-let authToken = '${token}';
+const esmContent = `let authToken = '';
 
 export const initLogger = (token) => {
     authToken = token;
 };
 
 export const Log = async (stack, level, pkg, message) => {
-    if (!authToken) {
-        console.warn('Logger not initialized with auth token.');
-    }
     try {
-        const response = await fetch('http://4.224.186.213/evaluation-service/logs', {
+        const res = await fetch('http://4.224.186.213/evaluation-service/logs', {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
-                'Authorization': \`Bearer \${authToken}\`
+                Authorization: \`Bearer \${authToken}\`
             },
-            body: JSON.stringify({
-                stack: stack,
-                level: level,
-                package: pkg,
-                message: message
-            })
+            body: JSON.stringify({ stack, level, package: pkg, message })
         });
-        if (!response.ok) {
-            const errBody = await response.text();
-            console.error('Failed to send log:', response.status, errBody);
+        if (!res.ok) {
+            const body = await res.text();
+            console.error('Log failed:', res.status, body);
         }
     } catch (err) {
-        console.error('Error sending log:', err.message);
+        console.error('Log error:', err.message);
     }
 };
 `;

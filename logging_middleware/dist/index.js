@@ -10,36 +10,28 @@ var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, ge
 };
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.Log = exports.initLogger = void 0;
-let authToken = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJNYXBDbGFpbXMiOnsiYXVkIjoiaHR0cDovLzIwLjI0NC41Ni4xNDQvZXZhbHVhdGlvbi1zZXJ2aWNlIiwiZW1haWwiOiJhcnVuYWRoaXRoeWEudjIwMjJAdml0c3R1ZGVudC5hYy5pbiIsImV4cCI6MTc3ODkyOTgzMSwiaWF0IjoxNzc4OTI4OTMxLCJpc3MiOiJBZmZvcmQgTWVkaWNhbCBUZWNobm9sb2dpZXMgUHJpdmF0ZSBMaW1pdGVkIiwianRpIjoiMDZiYjM0NWItYjFiNC00ZTJmLWI0NmQtYWQyODFiNDdkYWM2IiwibG9jYWxlIjoiZW4tSU4iLCJuYW1lIjoiYXJ1biBhZGhpdGh5YSB2Iiwic3ViIjoiNWU2MzFlZDEtYTUxZC00OWE5LWExZDktYTUwZDIwZDhjYmQyIn0sImVtYWlsIjoiYXJ1bmFkaGl0aHlhLnYyMDIyQHZpdHN0dWRlbnQuYWMuaW4iLCJuYW1lIjoiYXJ1biBhZGhpdGh5YSB2Iiwicm9sbE5vIjoiMjJtaXMwMTMzIiwiYWNjZXNzQ29kZSI6IlNmRnVXZyIsImNsaWVudElEIjoiNWU2MzFlZDEtYTUxZC00OWE5LWExZDktYTUwZDIwZDhjYmQyIiwiY2xpZW50U2VjcmV0Ijoia0NDUXBxeVJXcVBnRUJoYiJ9.XIrrURnsl2TBeF8OpKMp1VGvtL3vbNKFFR_XLhDcDE4';
+let authToken = '';
 const initLogger = (token) => {
     authToken = token;
 };
 exports.initLogger = initLogger;
 const Log = (stack, level, pkg, message) => __awaiter(void 0, void 0, void 0, function* () {
-    if (!authToken) {
-        console.warn('Logger not initialized with auth token.');
-    }
     try {
-        const response = yield fetch('http://4.224.186.213/evaluation-service/logs', {
+        const res = yield fetch('http://4.224.186.213/evaluation-service/logs', {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
-                'Authorization': `Bearer ${authToken}`
+                Authorization: `Bearer ${authToken}`
             },
-            body: JSON.stringify({
-                stack: stack,
-                level: level,
-                package: pkg,
-                message: message
-            })
+            body: JSON.stringify({ stack, level, package: pkg, message })
         });
-        if (!response.ok) {
-            const errBody = yield response.text();
-            console.error('Failed to send log:', response.status, errBody);
+        if (!res.ok) {
+            const body = yield res.text();
+            console.error('Log failed:', res.status, body);
         }
     }
     catch (err) {
-        console.error('Error sending log:', err.message);
+        console.error('Log error:', err.message);
     }
 });
 exports.Log = Log;
